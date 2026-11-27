@@ -38,8 +38,8 @@ public class UsuarioController {
         return usuarioService.buscarPorId(id);
     }
 
-    @PutMapping("/editar/{id}")
-    public Usuario editarUsuario(@PathVariable Long id, @Valid @RequestBody Usuario usuario) {
+    @PatchMapping("/editar/{id}")
+    public Usuario editarUsuario(@PathVariable Long id, @RequestBody Usuario usuario) {
         return usuarioService.editarUsuario(id, usuario);
     }
 

@@ -28,17 +28,41 @@ public class InsumoService {
     }
 
 
-    public Insumo editarInsumo(Long id, @Valid Insumo insumoAtualizado) {
+    public Insumo editarInsumo(Long id, Insumo insumoAtualizado) {
         Insumo insumoExistente = buscarPorId(id);
 
-        insumoExistente.setNome(insumoAtualizado.getNome());
-        insumoExistente.setCategoria(insumoAtualizado.getCategoria());
-        insumoExistente.setTipo(insumoAtualizado.getTipo());
-        insumoExistente.setTamanho(insumoAtualizado.getTamanho());
-        insumoExistente.setMaterial(insumoAtualizado.getMaterial());
-        insumoExistente.setQuantidadeEstoque(insumoAtualizado.getQuantidadeEstoque());
-        insumoExistente.setEstoqueMinimo(insumoAtualizado.getEstoqueMinimo());
-        insumoExistente.setDataValidade(insumoAtualizado.getDataValidade());
+        if (insumoAtualizado.getNome() != null) {
+            insumoExistente.setNome(insumoAtualizado.getNome());
+        }
+
+        if (insumoAtualizado.getTamanho() != null) {
+            insumoExistente.setTamanho(insumoAtualizado.getTamanho());
+        }
+
+        if (insumoAtualizado.getCategoria() != null) {
+            insumoExistente.setCategoria(insumoAtualizado.getCategoria());
+        }
+
+        if (insumoAtualizado.getTipo() != null) {
+            insumoExistente.setTipo(insumoAtualizado.getTipo());
+        }
+
+        if (insumoAtualizado.getMaterial() != null) {
+            insumoExistente.setMaterial(insumoAtualizado.getMaterial());
+        }
+
+        if (insumoAtualizado.getQuantidadeEstoque() != null) {
+            insumoExistente.setQuantidadeEstoque(insumoAtualizado.getQuantidadeEstoque());
+        }
+
+        if (insumoAtualizado.getEstoqueMinimo() != null) {
+            insumoExistente.setEstoqueMinimo(insumoAtualizado.getEstoqueMinimo());
+        }
+
+        if (insumoAtualizado.getDataValidade() != null) {
+            insumoExistente.setDataValidade(insumoAtualizado.getDataValidade());
+        }
+
 
         return insumoRepository.save(insumoExistente);
     }

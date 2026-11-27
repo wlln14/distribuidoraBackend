@@ -6,16 +6,24 @@ import br.com.distribuidora.Model.Usuario;
 import br.com.distribuidora.Repository.UsuarioRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class UsuarioService {
-    @Autowired
-    private UsuarioRepository usuarioRepository;
+
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder hash;
+
+    public UsuarioService (UsuarioRepository usuarioRepository, PasswordEncoder hash) {
+        this.usuarioRepository = usuarioRepository;
+        this.hash = hash;
+    }
 
     public Usuario cadastrar(Usuario usuario) {
+        usuario.setSenha(hash.encode((usuario.getSenha())));
         return usuarioRepository.save(usuario);
     }
 
@@ -26,7 +34,7 @@ public class UsuarioService {
                 .orElseThrow(() ->
                         new RuntimeException("Usuário não encontrado"));
 
-        if (!usuario.getSenha().equals(dto.getSenha())) {
+        if (!hash.matches(dto.getSenha(), usuario.getSenha())) {
             throw new RuntimeException("Senha inválida");
         }
 
@@ -42,12 +50,25 @@ public class UsuarioService {
                 .orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
     }
 
-    public Usuario editarUsuario(Long id, @Valid Usuario usuarioAtualizado) {
+    public Usuario editarUsuario(Long id, Usuario usuarioAtualizado) {
         Usuario usuarioExistente = buscarPorId(id);
 
-        usuarioExistente.setNome(usuarioAtualizado.getNome());
-        usuarioExistente.setLogin(usuarioAtualizado.getLogin());
-        usuarioExistente.setSenha(usuarioAtualizado.getLogin());
+        if (usuarioAtualizado.getNome() != null) {
+            usuarioExistente.setNome(usuarioAtualizado.getNome());
+        }
+
+        if (usuarioAtualizado.getSenha() != null
+                && !usuarioAtualizado.getSenha().isBlank()) {
+            usuarioExistente.setSenha(hash.encode(usuarioAtualizado.getSenha()));
+        }
+
+        if (usuarioAtualizado.getLogin() != null) {
+            usuarioExistente.setLogin(usuarioAtualizado.getLogin());
+        }
+
+        if (usuarioAtualizado.getTipoUsuario() != null) {
+            usuarioExistente.setTipoUsuario(usuarioAtualizado.getTipoUsuario());
+        }
 
         return usuarioRepository.save(usuarioExistente);
     }
