@@ -31,7 +31,7 @@ public class InsumoController {
     }
 
     @PatchMapping("/editar/{id}")
-    public Insumo editarInsumo(@PathVariable Long id, @Valid @RequestBody Insumo insumo) {
+    public Insumo editarInsumo(@PathVariable Long id, @RequestBody Insumo insumo) {
         return insumoService.editarInsumo(id, insumo);
     }
 
